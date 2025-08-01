@@ -1,0 +1,255 @@
+:root {
+  /* Colors */
+  --font-main-color: #42567A;
+  --font-range-start-color: #5D5FEF;
+  --font-range-end-color: #EF5DA8;
+  --font-year-color: #3877EE;
+  
+  /* UI Elements */
+  --line-color: #E3E6ED;
+  --bg-color: #F4F5F9;
+  
+  /* Spinner Specific */
+  --spinner-color: #D0D5E0;
+  --circle-color: #303e5880;
+  --dot-color: #42567A;
+}
+
+/* ====================== */
+/* BASE STYLES */
+/* ====================== */
+.app {
+  background-color: var(--bg-color);
+  
+  /* Responsive padding */
+  @media (width >= 1920px) {
+    padding-left: 220px;
+    padding-right: 160px;
+  }
+  @media (width < 1440px) {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+   @media (width <= 768px) {
+    padding: 0;
+  }
+}
+
+.main {
+  font-family: 'PT Sans', sans-serif;
+  margin: 0 auto;
+  max-width: 1440px;
+  min-width: 300px;
+  border-left: 1px solid var(--line-color);
+  border-right: 1px solid var(--line-color);
+  background: linear-gradient(var(--line-color), var(--line-color)) 
+              no-repeat center/1px 100%;
+
+  /* Mobile borders removal */
+  @media (width < 426px) {
+    border-left: none;
+    border-right: none;
+    background: none;
+  }
+}
+
+/* ====================== */
+/* HISTORIC DATES COMPONENT */
+/* ====================== */
+.historic-dates {
+  position: relative;
+  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  
+  /* Mobile adjustments */
+  @media (width < 426px) {
+    min-height: 0;
+    height: 100vh;
+  }
+}
+
+/* Heading Block */
+.historic-dates__heading {
+  position: relative;
+  margin: 0;
+  padding-top: 170px;
+  padding-left: 80px;
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 120%;
+  color: var(--font-main-color);
+  max-width: 353px;
+
+  /* Accent line */
+  &::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 120px;
+    background: linear-gradient(180deg, #3877EE, #EF5DA8);
+    bottom: 10px;
+    left: -1px;
+  }
+
+  /* Mobile styles */
+  @media (width < 426px) {
+    padding-top: 59px;
+    padding-left: 20px;
+    font-size: 20px;
+    max-width: 123px;
+    
+    &::before {
+      display: none;
+    }
+  }
+}
+
+/* Date Range Block */
+.historic-dates__range {
+  padding-top: 96px;
+  
+  @media (width < 426px) {
+   
+    padding-top: 70px;
+    font-size: 56px;
+    justify-content: space-around;
+    max-width: 295px;
+    margin: 0;
+
+  }
+}
+
+/* Spinner Positioning */
+.historic-dates__spinner {
+  position: absolute;
+  top: 215px;
+  left: 0;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+
+  /* Horizontal line */
+  &::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: var(--line-color);
+    top: 265px;
+    left: 0;
+    z-index: 0;
+  }
+   @media (width <= 768px) {
+    display: none;
+  }
+}
+
+.historic-dates__navigation {
+  // Убираем верхний отступ, так как элемент будет позиционироваться абсолютно
+  margin-top: 0;
+  margin-left: 0; // Убираем левый отступ
+  
+  // Абсолютное позиционирование сохраняем
+  position: absolute;
+  bottom: 13.33px;
+  left: 20px; // Заменяем margin-left на left
+  z-index: 99;
+  
+  // Порядок в flex-контейнере
+  order: 2; // Делаем порядок по умолчанию для мобилок
+  
+  @media (width >= 426px) {
+    // Для десктопной версии
+    position: static; // Возвращаем нормальный поток
+    order: 1;
+    margin-left: 80px;
+    margin-top: 60px; // Уменьшенный отступ сверху
+  }
+
+  @media (width >= 768px) {
+    margin-top: 80px; // Чуть больше отступ для планшетов
+  }
+}
+
+/* Slider Block */
+.historic-dates__slider {
+  margin-top: 56px;
+  margin-bottom: 104px;
+  order: 2;
+
+  @media (width < 768px) {
+    order: 1;
+    margin-top: 35px;
+    margin-bottom: 0;
+  }
+}
+
+.control-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.control-buttons__default {
+  background-color: var(--bg-color);
+  border: 1px solid rgba(66, 86, 122, 0.5);
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color .1s linear;
+  padding: 0 3px 3px 0;
+
+  &:hover {
+    background-color: #fff;
+  }
+
+  &::after {
+    position: absolute;
+    content: "";
+    border: solid var(--font-main-color);
+    border-width: 0 2px 2px 0;
+    width: 8px;
+    height: 8px;
+
+    @media (width < 426px) {
+      border-width: 0 2px 2px 0;
+      width: 5px;
+      height: 5px;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+
+    &:hover {
+      background-color: var(--bg-color);
+    }
+  }
+
+  @media (width < 426px) {
+    height: 25px;
+    width: 25px;
+    padding: 0 1px 1px 0;
+  }
+}
+
+.control-buttons__prev {
+  transform: rotate(135deg);
+}
+
+.control-buttons__next {
+  transform: rotate(-45deg);
+}
+
+@keyframes slideToUp {
+  0% { 
+    transform: translateY(10px);
+  }
+}

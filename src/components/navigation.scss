@@ -1,0 +1,20 @@
+.navigation {
+  width: 100%;
+  max-width: 120px;
+
+  @media (width < 426px) {
+    max-width: 58.33px;
+  }
+}
+
+.navigation__total {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--font-main-color);
+  margin: 0;
+  padding: 0 0 20px 0;
+
+  @media (width < 426px) {
+    padding-bottom: 10.67px;
+  }
+}
